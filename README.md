@@ -7,6 +7,51 @@
 - **GitHub 저장소**: https://github.com/joono0609/react-board
 
 
+### 폴더 구조 
+
+```
+react-board/
+├── .env                      #  
+└── src/
+    ├── lib/
+    │   └── supabaseClient.js # 외부웹제공 호출
+    ├── api/
+    │   └── boardApi.js       # 외부관련 정보 
+    │   ├── studyyard.sql     # 테이블 생성 및 임시데이터 생성 , 권한설정
+    ├── pages/
+    │   ├── BoardList.jsx     # 게시판 목록 검색 및 조회
+    │   ├── BoardDetail.jsx   # 게시판 상세 조회
+    │   └── BoardForm.jsx     # 게시판 등록/수정/삭제 
+    ├── App.jsx               # 메인화면 역활
+    ├── App.css               # .error-box, 비활성 버튼 스타일만 추가
+    └── main.jsx              # 변경 없음
+├── index.html                # src 레벨의 소스호출용도
+└── README.md
+
+```
+
+
+### 실행 순서 (로컬 환경 기준)
+
+```powershell
+git clone https://github.com/joono0609/react-board.git
+cd react-board
+npm install
+npm run dev
+`http://localhost:5173/` 접속
+```
+
+### 그 밖의 명령어
+
+| 명령어 | 하는 일 |
+|---|---|
+| `npm run build` | 배포용 파일을 `dist` 폴더에 만듭니다 |
+| `npm run preview` | 만든 배포용 파일을 내 컴퓨터에서 미리 봅니다 |
+| `npm run lint` | 코드 검사(Oxlint)를 합니다 |
+
+
+
+
 ## 2. 기술 스택
 
 | 구분 | 사용 기술 |
@@ -18,32 +63,6 @@
 | 스타일 | 순수 CSS |
 | 코드 검사 | Eslint |
 | 배포 | Vercel |
-
-### 실행 순서 (PowerShell 기준)
-
-1. 저장소 내려받기
-   ```powershell
-   git clone https://github.com/joono0609/react-board.git
-   cd react-board
-   ```
-
-2. 필요한 패키지 설치
-   ```powershell
-   npm install
-   ```
-
-3. 개발 서버 실행 후 브라우저에서 `http://localhost:5173/` 접속
-   ```powershell
-   npm run dev
-   ```
-
-### 그 밖의 명령어
-
-| 명령어 | 하는 일 |
-|---|---|
-| `npm run build` | 배포용 파일을 `dist` 폴더에 만듭니다 |
-| `npm run preview` | 만든 배포용 파일을 내 컴퓨터에서 미리 봅니다 |
-| `npm run lint` | 코드 검사(Oxlint)를 합니다 |
 
 
 
