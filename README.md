@@ -11,23 +11,45 @@ React 를 이용하여 데이터베이스에 배운내용을 등록·조회·상
 
 ```
 react-board/
-├── .env                      #  
 └── src/
-    ├── lib/
-    │   └── supabaseClient.js # 외부웹제공 호출
     ├── api/
-    │   └── boardApi.js       # 외부관련 정보 
-    │   ├── studyyard.sql     # 테이블 생성 및 임시데이터 생성 , 권한설정
-    ├── pages/
-    │   ├── BoardList.jsx     # 게시판 목록 검색 및 조회
-    │   ├── BoardDetail.jsx   # 게시판 상세 조회
-    │   └── BoardForm.jsx     # 게시판 등록/수정/삭제 
-    ├── App.jsx               # 메인화면 역활
-    ├── App.css               # .error-box, 비활성 버튼 스타일만 추가
-    └── main.jsx              # 변경 없음
+    │   studyyard.sql                # sql 모음
+    └── boardApi.js                  # Supabase CRUD
+    ├── lib/
+    │   └── supabaseClient.js        # 기존 그대로
+    ├── hooks/                       # 커스텀 훅
+    │   ├── useBoardList.js          # 목록 조회 (데이터 + 로딩/에러)
+    │   ├── useBoardDetail.js        # 상세 조회 (데이터 + 로딩/에러)
+    │   └── useBoardForm.js          # 폼 입력 + 유효성 검사 + 제출 상태
+    ├── components/
+    │   ├── common/                  # 범용 재사용 컴포넌트
+    │   │   ├── Button.jsx
+    │   │   ├── Input.jsx
+    │   │   ├── Card.jsx
+    │   │   ├── Loading.jsx
+    │   │   ├── EmptyState.jsx
+    │   │   └── ErrorState.jsx
+    │   ├── board/                   #   게시판 전용 재사용 컴포넌트
+    │   │   ├── BoardItemList.jsx    #   (ItemList)
+    │   │   ├── BoardItemForm.jsx    #   (ItemForm)
+    │   │   ├── SearchBar.jsx
+    │   │   └── Pagination.jsx
+    │   └── layout/
+    │       ├── Navbar.jsx
+    │       └── Layout.jsx
+    ├── pages/                       # 라우트별 화면
+    │   ├── HomePage.jsx
+    │   ├── BoardListPage.jsx
+    │   ├── BoardDetailPage.jsx
+    │   ├── BoardCreatePage.jsx
+    │   ├── BoardEditPage.jsx
+    │   ├── AboutPage.jsx
+    │   └── NotFoundPage.jsx
+    ├── App.jsx
+    ├── App.css
+    └── main.jsx
 ├── index.html                # src 레벨의 소스호출용도
 └── README.md
-
 ```
 
 ## 1. 기술 스택
@@ -178,7 +200,7 @@ Supabase 대시보드의 **SQL Editor**에서 아래 SQL을 실행합니다.
 |---|---|
 | 게시판 목록 | 등록된 정보를 sort 조건으로 나열 한다  |
 | 검색 조건 | 검색조건에 맞는 정보의 목록들이 나열 한다 |
-| 게시판 상세 | 주소의 번호(`/board/:id`)로 게시판 하나를 불러와 정보 상세하게 표시 한다 |
+| 게시판 상세 | 주소의 번호(`/boards/:id`)로 게시판 하나를 불러와 정보 상세하게 표시 한다 |
 | 게시판 등록·수정 | 제목 , 작성자 , 내용을 등록 및 수정 한다  |
 | 게시판 삭제 | 확인 창 → 삭제 중 표시 → 목록으로 이동 |
 | 성공 알림 | 등록·수정·삭제 성공 시 화면 오른쪽 아래 알림 |
@@ -187,12 +209,13 @@ Supabase 대시보드의 **SQL Editor**에서 아래 SQL을 실행합니다.
 
 | 주소 | 화면 | 설명 |
 |---|---|---|
-| `/` | HomePage | 서비스 소개와 목록 이동 링크 |
-| `/boards` | ItemListPage | 목록, 상태 필터, 검색 |
-| `/boards/new` | ItemNewPage | 등록 폼 |
-| `/boards/:id` | ItemDetailPage | 상세 조회, 삭제 |
-| `/boards/:id/edit` | ItemEditPage | 수정 폼 |
-| `*` | NotFoundPage | 잘못된 주소 |
+| `/` | HomePage | 정리마당 홈 |
+| `/boards` | BoardListPage | 목록, 상태 필터, 검색 |
+| `/boards/new` | BoardCreatePage | 등록 폼 |
+| `/boards/:id` | BoardDetailPage | 상세 조회, 삭제 |
+| `/boards/:id/edit` | BoardEditPage | 수정 폼 |
+| `/about` | AboutPage | 정리마당 소개 |
+| `*` | NotFoundPage | 잘못된 페이지ㅉ |
 
 
 

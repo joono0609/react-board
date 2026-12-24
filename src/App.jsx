@@ -1,26 +1,29 @@
-import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
-import BoardList from './pages/BoardList';
-import BoardDetail from './pages/BoardDetail';
-import BoardForm from './pages/BoardForm';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import BoardListPage from './pages/BoardListPage';
+import BoardDetailPage from './pages/BoardDetailPage';
+import BoardCreatePage from './pages/BoardCreatePage';
+import BoardEditPage from './pages/BoardEditPage';
+import AboutPage from './pages/AboutPage';
+import NotFoundPage from './pages/NotFoundPage';
 import './App.css';
 
 function App() {
   return (
     <BrowserRouter>
-      <header className="header">
-        <Link to="/boards">📋 Joono's 정리마당</Link>
-      </header>
-
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Navigate to="/boards" replace />} />
-          <Route path="/boards" element={<BoardList />} />              {/* 목록 조회 */}
-          <Route path="/boards/new" element={<BoardForm />} />          {/* 등록 */}
-          <Route path="/boards/:id" element={<BoardDetail />} />        {/* 상세 조회 */}
-          <Route path="/boards/:id/edit" element={<BoardForm />} />     {/* 수정 */}
-          <Route path="*" element={<p>페이지를 찾을 수 없습니다.</p>} />
-        </Routes>
-      </main>
+      <Routes>
+        {/* Layout 안의 <Outlet />에 아래 페이지가 표시됨 → 모든 페이지에 네비게이션 바 공통 적용 */}
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />                        {/* 1. 홈 */}
+          <Route path="/boards" element={<BoardListPage />} />             {/* 2. 목록 */}
+          <Route path="/boards/new" element={<BoardCreatePage />} />       {/* 3. 등록 */}
+          <Route path="/boards/:id" element={<BoardDetailPage />} />       {/* 4. 상세 */}
+          <Route path="/boards/:id/edit" element={<BoardEditPage />} />    {/* 5. 수정 */}
+          <Route path="/about" element={<AboutPage />} />                  {/* 6. 소개 */}
+          <Route path="*" element={<NotFoundPage />} />                    {/* 7. Not Found */}
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
