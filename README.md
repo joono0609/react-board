@@ -1,7 +1,7 @@
 # Joono's 정리마당
 
 이 번 코디세이 과정에서 배운것들을 정리하는 장소로 게시판 형식으로 보여주는 웹페이지를 만들었습니다.  
-React 를 이용하여 데이터베이스에 배운내용을 등록·조회·상세조회·수정·삭제(Create, Read, Update, Delete) 할 수 있게 적용하였고 외부에 공개하기 위해 백앤드는 Supabase 는 프론트앤드는 vercel 를 이용하였습니다.
+React 를 이용하여 데이터베이스에 배운내용을 등록·조회·상세조회·수정·삭제(Create, Read, Update, Delete) 할 수 있게 적용하였고 외부에 공개하기 위해 백앤드는 Supabase , vercel 을 사용, 프론트앤드는 vercel 를 이용하여 GitHub 에 올리면 자동으로 디플로이 되어 vercel 적용 됩니다.
 
 - **배포 주소** : https://react-board-liart.vercel.app/boards
 - **GitHub 저장소** : https://github.com/joono0609/react-board
@@ -64,7 +64,7 @@ react-board/
 | 코드 검사 | Eslint |
 | 배포 | Vercel |
 
-### 실행 순서 (로컬 환경 기준)
+### 실행 순서 - 로컬 환경 기준(Window)
 
 Local 에서 테스트 할려면 Node.js 가 설치되어야 하지만 설치가 제대로 안되면 안될 수 있으므로 정상적으로 설치 했다고 가정하고 기술하였습니다.
 
@@ -76,21 +76,17 @@ npm run dev
 `http://localhost:5173/` 접속
 ```
 
-### 그 밖의 명령어
+### 외부망에서 확인할려면 백앤드 / 프론트엔드 제공하는 솔류션 필요 
 
-| 명령어 | 하는 일 |
-|---|---|
-| `npm run build` | 배포용 파일을 `dist` 폴더에 만듭니다 |
-| `npm run preview` | 만든 배포용 파일을 내 컴퓨터에서 미리 봅니다 |
-| `npm run lint` | 코드 검사를 합니다 |
+### 가. Supabase(데이터베이스 제공:Postgres)
+###     - https://supabase.com 에 로그인하고 GitHub 계정 또는 이메일 계정 사용하여 New project로 새 프로젝트(예: studyyard)를 생성하고 비밀번호를 안전하게 보관한다(무료도 가능 함으로 반드시 확인 필요)
+###     - 프로젝트의 SQL Editor 에서 DML , DCL , DDL script 를 이용하여 테이블  , 인덱스 , 함수, 임시데이터 생성 , 권한부여 한다
+###     - Project Settings > API Keys에서 Project URL 및 publishable key(공개용 키, sb_publishable_… 또는 기존 anon 키)를 확인한다. **secret key, service_role 키, 데이터베이스 비밀번호는 공개되지 않도록 한다.
 
-### 환경변수 설정
-
-프로젝트 맨 바깥에 `.env` 파일을 만들고 Supabase의 **Project URL**과 **Publishable key**를 입력하고 Vercel 에서도 아래의 환경변수에 값을 넣어야 합니다.
-
-```
-VITE_SUPABASE_URL=your-project-url
-VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```bash
+# .env 파일
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR-PUBLISHABLE-KEY
 ```
 
 | 변수 | 설명 |
@@ -100,6 +96,25 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 
 - `.env`는 `.gitignore`에 포함되어 있어 GitHub에 올라가지 않습니다.
 
+### 나. Vercel(웹서버 제공)
+###     - https://vercel.com 에 접속하여 GitHub 계정에 로그인 하고 Add New -> Project 를 누르고 react-board 저장소를 import 누른다.
+###     - Environment Variables 에 .env 에 있는 supabase 의 VITE_SUPABASE_URL  과 publisVITE_SUPABASE_PUBLISHABLE_KEY 를 추가한다.
+###     - 해당 화면에서 Deploy를 누릅니다. 1~2분 후 https://react-board-xxxx.vercel.app 같은 주소가 생성되고 이 주소를 다른 사람에게 공유하면 누구나 접속할 수 있습니다.
+
+### 다. GitHub 에 소스 반영 
+###     - 가, 나 의 작업이 끝났으면 Git 를 이용하여 Github 에 올리면 Vercel 로 자동 배포가 된다
+
+| 명령어 | 하는 일 |
+|---|---|
+| `npm run build` | 배포용 파일을 `dist` 폴더에 만듭니다 |
+| `npm run preview` | 만든 배포용 파일을 내 컴퓨터에서 미리 봅니다 |
+| `npm run lint` | 코드 검사를 합니다 |
+
+```powershell
+git add .
+git commit -m "반영내용"
+git push 
+```
 
 ## 2. 데이터베이스 
 
@@ -205,28 +220,189 @@ Supabase 대시보드의 **SQL Editor**에서 아래 SQL을 실행합니다.
 | 게시판 삭제 | 확인 창 → 삭제 중 표시 → 목록으로 이동 |
 | 성공 알림 | 등록·수정·삭제 성공 시 화면 오른쪽 아래 알림 |
 
+### 전체 구조 다이어 그램 
+
+```mermaid
+graph TD
+    App[App.jsx<br/>BrowserRouter] --> Layout
+    Layout --> Navbar
+    Layout --> Outlet((Outlet))
+
+    Outlet --> Home[HomePage<br/>/]
+    Outlet --> List[BoardListPage<br/>/boards]
+    Outlet --> Create[BoardCreatePage<br/>/boards/new]
+    Outlet --> Detail[BoardDetailPage<br/>/boards/:id]
+    Outlet --> Edit[BoardEditPage<br/>/boards/:id/edit]
+    Outlet --> About[AboutPage<br/>/about]
+    Outlet --> NF[NotFoundPage<br/>*]
+
+    subgraph Hooks[커스텀 훅]
+        HL[useBoardList]
+        HD[useBoardDetail]
+        HF[useBoardForm]
+    end
+
+    Home -.-> HL
+    List -.-> HL
+    Detail -.-> HD
+    Edit -.-> HD
+
+    subgraph Board[게시판 컴포넌트]
+        BIL[BoardItemList]
+        BIF[BoardItemForm]
+        SB[SearchBar]
+        PG[Pagination]
+    end
+
+    Home --> BIL
+    List --> SB
+    List --> BIL
+    List --> PG
+    Create --> BIF
+    Edit --> BIF
+    BIF -.-> HF
+
+    subgraph Common[공통 컴포넌트]
+        BTN[Button]
+        INP[Input]
+        CARD[Card]
+        LD[Loading]
+        ES[EmptyState]
+        ER[ErrorState]
+    end
+
+    BIF --> INP
+    BIF --> BTN
+    BIL --> ES
+    SB --> BTN
+    ER --> BTN
+
+    HL -.-> API[(boardApi.js)]
+    HD -.-> API
+    Create -.-> API
+    Edit -.-> API
+    Detail -.-> API
+    API -.-> SUPA[(Supabase<br/>PostgreSQL)]
+```
+
+
+
 ## 4. 화면(라우트) 구성
 
 | 주소 | 화면 | 설명 |
 |---|---|---|
-| `/` | HomePage | 정리마당 홈 |
+| `/` | HomePage | 정리마당 홈으로 최근 계시글 5개 표시 |
 | `/boards` | BoardListPage | 목록, 상태 필터, 검색 |
-| `/boards/new` | BoardCreatePage | 등록 폼 |
+| `/boards/new` | BoardCreatePage | 신규등록 폼 |
 | `/boards/:id` | BoardDetailPage | 상세 조회, 삭제 |
 | `/boards/:id/edit` | BoardEditPage | 수정 폼 |
 | `/about` | AboutPage | 정리마당 소개 |
-| `*` | NotFoundPage | 잘못된 페이지ㅉ |
+| `*` | NotFoundPage | 잘못된 페이지 |
 
 
+```mermaid
+graph LR
+    NAV[Navbar] -->|홈| H[/]
+    NAV -->|게시판| L[/boards]
+    NAV -->|글쓰기| C[/boards/new]
+    NAV -->|소개| A[/about]
+
+    H -->|전체 보기| L
+    H -->|제목 클릭| D[/boards/:id]
+    L -->|제목 클릭| D
+    L -->|글쓰기 버튼| C
+    C -->|등록 완료| D
+    D -->|수정 버튼| E[/boards/:id/edit]
+    E -->|수정 완료| D
+    D -->|삭제 완료| L
+    X[잘못된 주소] --> NF[NotFound *]
+    NF -->|홈으로| H
+    NF -->|게시판으로| L
+```
 
 
+## 5. 컴포넌트 와 훅
+
+### 컴포넌트를 나눈 기준
+
+1. **재사용**: 반복되는 컴포넌트는 재사용(Button, Input, Card, Loading 등)
+2. **한 가지 역할**: 화면 표시만 담당(BoardItemForm, BoardItemList, Pagination, SearchBar)
+3. **모양과 데이터의 분리**: UI 컴포넌트는 props로 받은 값을 그리기만 하고, 데이터 조회는 페이지와 훅이 맡습니다.
+
+### 커스텀 훅 (`src/hooks`)
+
+| 훅 | 역할 |
+|---|---|
+| `useBoardList()` | 목록 조회 및 예외 처리 |
+| `useBoardDetail()` | 상세 1건 조회 (id가 바뀌면 다시 조회), 없는 번호·잘못된 id 처리 |
+| `useBoardForm()` | 입력값 체크 , 오류 처리 |
+
+### 가. 목록조회 흐름 
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant SB as SearchBar
+    participant P as BoardListPage
+    participant H as useBoardList
+    participant A as boardApi
+    participant DB as Supabase
+
+    U->>SB: 검색어 입력 후 [검색]
+    SB->>P: onSearch({keyword, searchType})
+    P->>P: setSearchParams → URL 변경
+    P->>H: 새 keyword/page 전달
+    H->>H: loading = true
+    H->>A: getBoardList()
+    A->>DB: select ... ilike ... range
+    DB-->>A: 결과 + count
+    A-->>H: { list, totalCount, totalPages }
+    H->>H: data 저장, loading = false
+    H-->>P: 상태 반환
+    P-->>U: BoardItemList + Pagination 표시
+```
+### 나. 등록/수정 흐름 
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant F as BoardItemForm
+    participant H as useBoardForm
+    participant P as Create/Edit Page
+    participant A as boardApi
+
+    U->>F: 입력 (Input onChange)
+    F->>H: handleChange → form 상태 갱신
+    U->>F: [등록] 클릭
+    F->>H: handleSubmit
+    H->>H: validateBoard(form)
+    alt 검증 실패
+        H-->>F: errors 표시
+    else 검증 성공
+        H->>H: submitting = true
+        H->>P: onSubmit(form)
+        P->>A: createBoard / updateBoard
+        alt 성공
+            P-->>U: alert 후 상세 페이지로 navigate
+        else 실패 (throw)
+            H->>H: submitError 저장
+            H-->>F: error-box 표시
+        end
+        H->>H: submitting = false
+    end
+```
 
 
+### Props 흐름(부모->자식 , 이벤트는 자식 -> 부모 )
 
-## 4. 이번 과제 수행시 오류조치내역
+![Props 흐름](src/screenshots/propsflow.jpg)
+
+React는 데이터는 위에서 아래로(props), 이벤트는 아래에서 위로(콜백 함수) 전달합니다. 자식은 상태를 직접 바꾸지 않고 부모가 넘겨준 함수를 호출합니다.
+
+
+## 6. 이번 과제 수행시 오류조치내역
 
 | 구분 | 오류내용 | 조치내역 |
 |---|---|---|
 | Node.js 설치 후 확인 오류 | npm -v 실행시 오류 | 파워셀 에서 나오지 않고 cmd 에서 나와서 ```Set-ExecutionPolicy RemoteSigned -Scope CurrentUser``` 실행하여 조치  |
 | Supabase 자료구축 후 테스트시 오류 | 데이터가 조회되지 않고 입력시 permission denied 오류발생 | 권한부여 SQL 실행하여 조치 |
-
