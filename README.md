@@ -59,7 +59,7 @@ react-board/
 | UI 라이브러리 | React 19 (JavaScript) |
 | 빌드 도구 | Vite 8 |
 | 라우팅 | React Router 8 |
-| 백엔드(데이터 저장, 인증) | Supabase , `@supabase/supabase-js` 2 |
+| 백엔드(데이터 저장, 인증) | Supabase , `@supabase/supabase-js` |
 | 스타일 | 순수 CSS |
 | 코드 검사 | Eslint |
 | 배포 | Vercel |
@@ -78,10 +78,10 @@ npm run dev
 
 ### 외부망에서 확인할려면 백앤드 / 프론트엔드 제공하는 솔류션 필요 
 
-### 가. Supabase(데이터베이스 제공:Postgres)
-###     - https://supabase.com 에 로그인하고 GitHub 계정 또는 이메일 계정 사용하여 New project로 새 프로젝트(예: studyyard)를 생성하고 비밀번호를 안전하게 보관한다(무료도 가능 함으로 반드시 확인 필요)
-###     - 프로젝트의 SQL Editor 에서 DML , DCL , DDL script 를 이용하여 테이블  , 인덱스 , 함수, 임시데이터 생성 , 권한부여 한다
-###     - Project Settings > API Keys에서 Project URL 및 publishable key(공개용 키, sb_publishable_… 또는 기존 anon 키)를 확인한다. **secret key, service_role 키, 데이터베이스 비밀번호는 공개되지 않도록 한다.
+ 가. Supabase(데이터베이스 제공:Postgres)
+     - https://supabase.com 에 로그인하고 GitHub 계정 또는 이메일 계정 사용하여 New project로 새 프로젝트(예: studyyard)를 생성하고 비밀번호를 안전하게 보관한다(무료도 가능 함으로 반드시 확인 필요)
+     - 프로젝트의 SQL Editor 에서 DML , DCL , DDL script 를 이용하여 테이블  , 인덱스 , 함수, 임시데이터 생성 , 권한부여 한다
+     - Project Settings > API Keys에서 Project URL 및 publishable key(공개용 키, sb_publishable_… 또는 기존 anon 키)를 확인한다. **secret key, service_role 키, 데이터베이스 비밀번호는 공개되지 않도록 한다.
 
 ```bash
 # .env 파일
@@ -97,12 +97,12 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR-PUBLISHABLE-KEY
 - `.env`는 `.gitignore`에 포함되어 있어 GitHub에 올라가지 않습니다.
 
 ### 나. Vercel(웹서버 제공)
-###     - https://vercel.com 에 접속하여 GitHub 계정에 로그인 하고 Add New -> Project 를 누르고 react-board 저장소를 import 누른다.
-###     - Environment Variables 에 .env 에 있는 supabase 의 VITE_SUPABASE_URL  과 publisVITE_SUPABASE_PUBLISHABLE_KEY 를 추가한다.
-###     - 해당 화면에서 Deploy를 누릅니다. 1~2분 후 https://react-board-xxxx.vercel.app 같은 주소가 생성되고 이 주소를 다른 사람에게 공유하면 누구나 접속할 수 있습니다.
+     - https://vercel.com 에 접속하여 GitHub 계정에 로그인 하고 Add New -> Project 를 누르고 react-board 저장소를 import 누른다.
+     - Environment Variables 에 .env 에 있는 supabase 의 VITE_SUPABASE_URL  과 publisVITE_SUPABASE_PUBLISHABLE_KEY 를 추가한다.
+     - 해당 화면에서 Deploy를 누릅니다. 1~2분 후 https://react-board-xxxx.vercel.app 같은 주소가 생성되고 이 주소를 다른 사람에게 공유하면 누구나 접속할 수 있습니다.
 
 ### 다. GitHub 에 소스 반영 
-###     - 가, 나 의 작업이 끝났으면 Git 를 이용하여 Github 에 올리면 Vercel 로 자동 배포가 된다
+     - 가, 나 의 작업이 끝났으면 Git 를 이용하여 Github 에 올리면 Vercel 로 자동 배포가 된다
 
 | 명령어 | 하는 일 |
 |---|---|
@@ -298,7 +298,6 @@ graph TD
 | `/boards/:id/edit` | BoardEditPage | 수정 폼 |
 | `/about` | AboutPage | 정리마당 소개 |
 | `*` | NotFoundPage | 잘못된 페이지 |
-
 
 ```mermaid
 graph LR
