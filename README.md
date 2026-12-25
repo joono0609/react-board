@@ -285,8 +285,6 @@ graph TD
     API -.-> SUPA[(Supabase<br/>PostgreSQL)]
 ```
 
-
-
 ## 4. 화면(라우트) 구성
 
 | 주소 | 화면 | 설명 |
@@ -300,6 +298,7 @@ graph TD
 | `*` | NotFoundPage | 잘못된 페이지 |
 
 ```mermaid
+
 graph LR
     NAV[Navbar] -->|홈| H[/]
     NAV -->|게시판| L[/boards]
@@ -317,8 +316,8 @@ graph LR
     X[잘못된 주소] --> NF[NotFound *]
     NF -->|홈으로| H
     NF -->|게시판으로| L
-```
 
+```
 
 ### 정리마당 배포페이지 결과 화면
 
