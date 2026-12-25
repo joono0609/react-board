@@ -319,13 +319,43 @@ graph LR
     NF -->|게시판으로| L
 ```
 
+### 정리마당 배포페이지 결과 화면 
+
+1. 정리마당(처음페이지-최근조회5개) : Read
+
+![정리마당 최근조회](src/screenshots/정리마당처음화면.jpg)
+
+2. 정리마당(등록화면) : Create
+
+![정리마당 등록화면](src/screenshots/정리마당등록화면.jpg)
+
+3. 정리마당(수정화면) : Update
+
+![정리마당 수정화면](src/screenshots/정리마당수정화면.jpg)
+
+4. 정리마당(조회화면) : Read
+
+![정리마당 조회화면](src/screenshots/정리마당조회화면.jpg)
+
+5. 정리마당(상세화면) : Read
+
+![정리마당 상세화면](src/screenshots/정리마당상세화면.jpg)
+
+6. 정리마당(삭제팝업) : Update 
+
+![정리마당 상세화면](src/screenshots/정리마당삭제화면.jpg)
+
+7. 정리마당(ID이상시 화면표시) 
+
+![정리마당 ID이상시 화면표시](src/screenshots/정리마당ID이상표시.jpg)
+
 
 ## 5. 컴포넌트 와 훅
 
 ### 컴포넌트를 나눈 기준
 
-1. **재사용**: 반복되는 컴포넌트는 재사용(Button, Input, Card, Loading 등)
-2. **한 가지 역할**: 화면 표시만 담당(BoardItemForm, BoardItemList, Pagination, SearchBar)
+1. **재사용**: 반복되는 컴포넌트는 재사용(Button.jsx, Input.jsx, Card.jsx, Loading,jsx, EmptyState,jsx, ErroState.jsx)
+2. **한 가지 역할**: 화면 표시만 담당(BoardItemForm.jsx, BoardItemList.jsx, Pagination.jsx, SearchBar.jsx)
 3. **모양과 데이터의 분리**: UI 컴포넌트는 props로 받은 값을 그리기만 하고, 데이터 조회는 페이지와 훅이 맡습니다.
 
 ### 커스텀 훅 (`src/hooks`)
@@ -398,8 +428,20 @@ sequenceDiagram
 
 React는 데이터는 위에서 아래로(props), 이벤트는 아래에서 위로(콜백 함수) 전달합니다. 자식은 상태를 직접 바꾸지 않고 부모가 넘겨준 함수를 호출합니다.
 
+## Supabase 사용 이유
 
-## 6. 이번 과제 수행시 오류조치내역
+Supabase는 PostgreSQL 기반 오픈소스 관계형 백엔드이고, Firebase는 Google 생태계 중심의 관리형 NoSQL(Firestore 등) BaaS입니다. 복잡한 관계형 쿼리·오픈소스 자유도가 중요하면 Supabase 임으로 이번 서브젝트 목적에 부합하여 선택하였습니다.
+
+| 항목 | Supabase | Firebase |
+|---|---|---|
+| 데이터베이스 | PostgreSQL (관계형, JOIN·SQL 강점) |Firestore / Realtime DB (NoSQL, 스키마 유연)|
+| 오픈소스 / 종속성 | 오픈소스, 자체 호스팅/이전 가능 |Google Cloud 종속(벤더 락인) 높음|
+| 인증·보안 | GoTrue(JWT), DB 레벨 RLS로 세밀한 제어 |Firebase Auth, 규칙 기반 접근 제어|
+| 실시간·오프라인 | Postgres 변경 구독 기반 실시간 |검증된 실시간 동기화 + 내장 오프라인 지원 강점|
+| 함수 런타임 | Edge Functions (Deno) |Cloud Functions (Node.js, Python, Go 등)|
+| 호스팅·부가기능 | 호스팅 별도 연동 권장, AI는 pg_vector 등|Hosting, Analytics, Crashlytics 등 올인원 강점|
+
+## 7. 이번 과제 수행시 오류조치내역
 
 | 구분 | 오류내용 | 조치내역 |
 |---|---|---|
