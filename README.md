@@ -298,55 +298,54 @@ graph TD
 | `*` | NotFoundPage | 잘못된 페이지 |
 
 ```mermaid
-
 graph LR
-    NAV[Navbar] -->|홈| H[/]
-    NAV -->|게시판| L[/boards]
-    NAV -->|글쓰기| C[/boards/new]
-    NAV -->|소개| A[/about]
+    NAV[Navbar] -->|홈| H["/"]
+    NAV -->|게시판| L["/boards"]
+    NAV -->|글쓰기| C["/boards/new"]
+    NAV -->|소개| A["/about"]
 
     H -->|전체 보기| L
-    H -->|제목 클릭| D[/boards/:id]
+    H -->|제목 클릭| D["/boards/:id"]
     L -->|제목 클릭| D
     L -->|글쓰기 버튼| C
     C -->|등록 완료| D
-    D -->|수정 버튼| E[/boards/:id/edit]
+    D -->|수정 버튼| E["/boards/:id/edit"]
     E -->|수정 완료| D
     D -->|삭제 완료| L
-    X[잘못된 주소] --> NF[NotFound *]
+    X[잘못된 주소] --> NF["NotFound *"]
     NF -->|홈으로| H
     NF -->|게시판으로| L
-
 ```
 
 ### 정리마당 배포페이지 결과 화면
 
+- 배포URL : `https://react-board-liart.vercel.app/boards`
 
-1. 정리마당(처음페이지-최근조회5개) : Read
+1. Read : 정리마당(처음페이지-최근조회5개) 
 
 ![정리마당 최근조회](src/screenshots/정리마당처음화면.jpg)
 
-2. 정리마당(등록화면) : Create
+2. Create : 정리마당(등록화면)
 
 ![정리마당 등록화면](src/screenshots/정리마당등록화면.jpg)
 
-3. 정리마당(수정화면) : Update
+3. Update : 정리마당(수정화면)
 
 ![정리마당 수정화면](src/screenshots/정리마당수정화면.jpg)
 
-4. 정리마당(조회화면) : Read
+4. Read : 정리마당(조회화면)
 
 ![정리마당 조회화면](src/screenshots/정리마당조회화면.jpg)
 
-5. 정리마당(상세화면) : Read
+5. Read : 정리마당(상세화면)
 
 ![정리마당 상세화면](src/screenshots/정리마당상세화면.jpg)
 
-6. 정리마당(삭제팝업) : Update 
+6. Delete : 정리마당(삭제팝업)
 
 ![정리마당 상세화면](src/screenshots/정리마당삭제화면.jpg)
 
-7. 정리마당(ID이상시 화면표시) 
+7. ID이상시 화면표시
 
 ![정리마당 ID이상시 화면표시](src/screenshots/정리마당ID이상표시.jpg)
 
@@ -422,6 +421,11 @@ sequenceDiagram
     end
 ```
 
+### 정리마당 게시판 등록
+
+- 정리마당 게시판 등록 흐름 : BoardCreatePage ＞  BoardItemForm ＞ useBoardForm ＞ onSubmit, validateBoard(입력값 체크) ＞ boardApi(createBoard)
+
+게시판 등록화면에서 제목, 작성자, 내용을 입력가능하며 해당 화면에서 등록버튼 클릭시 validateBoard 을 호출하여 제목, 작성자, 내용에 대해 입력값 체크하고 문제가 없으면 BoardCreatePage 에 있는 createBoard 에서 supabase 에 있는 postgres 데이터베이스에 연결하여 데이터를 등록합니다.
 
 ### Props 흐름(부모->자식 , 이벤트는 자식 -> 부모 )
 
